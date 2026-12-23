@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8">
+<title>SOC and GRC library</title>
+<meta name="claude:search" content="An illustrated study library with two shelves of books, one for SOC (security operations) and one for GRC (governance, risk and compliance), written for the Australian job market. Open a book to learn a topic, see a worked example, tick off hands-on tasks, write notes and practise interview questions. Sandstone room with a jacaranda window and a cockatoo that asks quiz questions.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:light dark;--wall:light-dark(#f0c794,#2c1b2b);--ink:light-dark(#2b1711,#fbe9d3);--soft:light-dark(#5e3a28,#dcbfa5);--gum:light-dark(#8f3d22,#6d2d1b);--gumd:light-dark(#5e2413,#3a150c);--page:light-dark(#fffaf1,#38243a);--line:light-dark(#d9a873,#5a3d57);--soc:#0c5a6b;--grc:#6b4bb0;--hot:light-dark(#ffd23d,#ffd23d);--link:light-dark(#0b5262,#8fdcec)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wall);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:16px}
+.btn{min-height:44px;padding:8px 18px;border:0;border-radius:22px;background:var(--gumd);color:#fff3e2;font-weight:600}
+.btn.alt{background:var(--page);color:var(--ink)}
+a{color:var(--link)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.scene{position:relative}.scene svg{display:block;width:100%;height:clamp(200px,34vw,330px)}
+.head{padding-block:18px 14px}.head h1{font-size:clamp(32px,6vw,50px)}.head p{margin:6px 0 0;color:var(--soft);max-width:60ch}
+#bird{position:absolute;right:max(16px,calc(50% - 520px));bottom:-9px;width:104px;height:128px;border:0;background:none;padding:0;z-index:2}
+#bird svg{width:100%;height:100%}
+#bird span{position:absolute;right:84px;top:4px;width:max-content;max-width:150px;background:#fffaf1;color:#2b1711;border-radius:14px 14px 2px 14px;padding:6px 12px;font-size:14px;font-weight:600;line-height:1.25;text-align:left}
+#bird:hover .crest{transform:rotate(-14deg)}.crest{transform-origin:62px 30px;transition:transform .2s}
+</style>
+<header class="wrap head"><h1>SOC and GRC library</h1><p>Sixteen short books for getting a cyber job in Australia. Read each shelf left to right.</p></header>
+<div class="scene">
+<svg viewBox="0 0 1200 330" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A wide window looking over the harbour at sunrise, framed by jacaranda blossom">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f58f6c"/><stop offset="1" stop-color="#ffd89a"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8d99"/><stop offset="1" stop-color="#0c5a6b"/></linearGradient></defs>
+<rect width="1200" height="330" fill="url(#sky)"/><circle cx="600" cy="196" r="54" fill="#fff0c2"/>
+<path d="M0 214q120-34 260-14t280 2 300-10 360 6v60H0z" fill="#c96f63"/>
+<g fill="none" stroke="#5a2b3c"><path d="M330 214Q600 58 870 214" stroke-width="9"/><path d="M330 214Q600 104 870 214" stroke-width="5"/><path d="M250 206h700" stroke-width="8"/><path d="M400 180v26M450 152v54M500 132v74M550 121v85M600 117v89M650 121v85M700 132v74M750 152v54M800 180v26" stroke-width="3"/></g>
+<path d="M312 168h28v60h-28zM860 168h28v60h-28z" fill="#5a2b3c"/>
+<path d="M0 224h1200v106H0z" fill="url(#sea)"/><path d="M540 236h120M520 252h160M556 270h90M500 290h200" stroke="#ffe2a8" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+<path d="M396 262h74l-10 17h-54zM408 248h48v13h-48z" fill="#fff6e4"/><path d="M408 252h48v4h-48z" fill="#1d6b3a"/>
+<path d="M-10 0C120 70 230 60 372 34M60 30q60 70 150 86M1210 0C1090 86 990 74 850 30M1130 44q-60 70-160 80" fill="none" stroke="#4a2530" stroke-width="13" stroke-linecap="round"/>
+<g id="bloom"></g>
+<path d="M0 0h1200v12H0zM0 316h1200v14H0zM396 0h9v330h-9zM795 0h9v330h-9z" fill="#5e2413"/>
+</svg>
+<button id="bird" aria-label="Ask the cockatoo for an interview question"><span>Quiz me, mate</span>
+<svg viewBox="0 0 104 128" aria-hidden="true"><g class="crest" fill="#ffd23d"><path d="M56 32Q60 4 84 2 72 12 70 30zM60 34Q74 12 98 16 82 22 74 36z"/></g><path d="M30 34Q34 20 54 22 74 26 74 48 88 74 76 104L66 126 54 108Q28 98 30 70 32 58 34 52z" fill="#fffdf6"/><path d="M58 56Q82 76 74 106L64 124Q52 90 58 56z" fill="#e6dccd"/><path d="M36 34Q18 34 20 52 28 56 36 48z" fill="#3b3236"/><circle cx="46" cy="38" r="4.500" fill="#2b1711"/><path d="M46 108v12M56 110v10" stroke="#5b5052" stroke-width="5" stroke-linecap="round"/></svg></button>
+</div>
+
+<style>
+.case{background:var(--gum);border-top:12px solid var(--gumd);border-bottom:14px solid var(--gumd);padding-block:14px 20px}
+.case h2{color:#fff3e2;font-size:21px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}.case h2 small{font:600 14px Figtree,sans-serif}
+.shelf{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(3px,.8vw,10px);align-items:end;height:204px;background:var(--gumd);padding:12px clamp(4px,1vw,14px) 0;margin:8px 0 18px;border-bottom:12px solid #b9582f}
+.shelf+h2{margin-top:4px}
+.bk{position:relative;border:0;border-radius:5px 5px 1px 1px;height:var(--h);background:var(--c);color:var(--t);padding:0;overflow:hidden;box-shadow:inset 5px 0 0 #ffffff26,inset -5px 0 0 #0000002e;transition:transform .18s}
+.bk:hover,.bk:focus-visible{transform:translateY(-8px)}
+.bk b{position:absolute;inset:8px 0 30px;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:flex-start;font-size:clamp(14px,1.700vw,17px);line-height:1.1;font-weight:700;margin:auto;white-space:nowrap}
+.bk i{position:absolute;left:0;right:0;bottom:0;height:26px;font:700 13px/26px Figtree,sans-serif;text-align:center;background:#1c0d10b8;color:#fff}
+.bk.done i{background:var(--hot);color:#2b1711}.bk.dim{opacity:.22}
+.bk.sv::after{content:"";position:absolute;top:0;right:5px;width:9px;height:20px;background:var(--hot);clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;padding-block:18px 8px}
+.tools input{flex:1 1 220px;min-height:44px;border:2px solid var(--gumd);border-radius:22px;padding:6px 18px;background:var(--page);font-size:16px}
+.tools input::placeholder{color:var(--soft);opacity:1}.btn[aria-pressed=true]{background:var(--hot);color:#2b1711}
+#hits{list-style:none;padding:0;margin:8px 0}#hits button{width:100%;text-align:left;background:var(--page);border:0;border-radius:10px;padding:12px 16px;margin-bottom:8px}#hits b{display:block}#hits span{color:var(--soft);font-size:15px}
+</style>
+<main>
+<section class="case"><div class="wrap"><h2>SOC shelf <small id="ps"></small></h2><div class="shelf" id="soc"></div><h2>GRC shelf <small id="pg"></small></h2><div class="shelf" id="grc" style="margin-bottom:0"></div></div></section>
+<div class="wrap"><div class="tools"><input id="q" type="search" placeholder="Search, e.g. phishing or APRA" aria-label="Search the books"><button class="btn" id="next">Next task</button><button class="btn alt" id="saved" aria-pressed="false">Saved</button><button class="btn alt" id="any">Surprise me</button></div><p id="msg" role="status" style="margin:4px 0;color:var(--soft)"></p><ul id="hits"></ul></div>
+
+<style>
+.now{padding-block:26px 40px}.now h2{font-size:28px;margin-bottom:14px}
+.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.news div{background:var(--soc);color:#fff;padding:20px;border-radius:4px}.news div:nth-child(2){background:var(--grc)}.news div:nth-child(3){background:var(--gum)}
+.news h3{font-size:21px;margin-bottom:8px}.news p{margin:0 0 10px}.news a{color:#ffe28a}
+@media(max-width:760px){.news{grid-template-columns:minmax(0,1fr)}}
+.foot{background:var(--gumd);color:#fbe3cb;padding-block:20px;font-size:14px}
+</style>
+<section class="wrap now"><h2>Changed in 2026, so know it for interviews</h2><div class="news">
+<div><h3>The Essential Eight has a successor</h3><p>ASD published the ASD Essentials on 15 October 2026. The Essential Eight is still online during the move, so employers will ask about both.</p><a href="https://www.cyber.gov.au/publication/transitioning-from-the-essential-eight">ASD transition guide</a></div>
+<div><h3>ATT&amp;CK split a tactic in two</h3><p>Since April 2026 (version 19), Defense Evasion is gone. It became Stealth and Defense Impairment. Many old courses still teach the old name.</p><a href="https://attack.mitre.org/resources/updates/updates-april-2026/">MITRE release notes</a></div>
+<div><h3>Security+ has a new version</h3><p>CompTIA listed version 8 (SY0-801) to launch around 17 November 2026. Check which version your study material covers before you book.</p><a href="https://www.comptia.org/en/certifications/security/v8/">CompTIA exam page</a></div>
+</div></section></main>
+<footer class="foot"><div class="wrap">Facts checked 23 December 2026. Worked examples use invented companies unless a real one is named. The legal pages are study notes, not legal advice. <span id="sync"></span></div></footer>
+
+<style>
+dialog{border:0;padding:0;margin:auto;width:min(760px,100%);max-width:100%;height:min(860px,100dvh);max-height:100dvh;background:var(--page);color:var(--ink);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#1c0d10c4}
+.top{background:var(--c);color:var(--t);padding:14px 16px 0}.top .r{display:flex;gap:8px;align-items:flex-start}.top h2{flex:1;font-size:clamp(24px,5vw,34px);padding-top:4px}
+.top .btn{padding:8px 14px;background:#00000040;color:#fff}.top .btn[aria-pressed=true]{background:var(--hot);color:#2b1711}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:14px}.tabs button{min-height:46px;border:0;border-radius:8px 8px 0 0;background:#00000030;color:var(--t);font-weight:600;padding:4px}.tabs [aria-selected=true]{background:var(--page);color:var(--ink)}
+.body{flex:1;overflow-y:auto;padding:20px clamp(16px,4vw,36px) 28px}.body p{margin:0 0 14px;max-width:66ch}.body h3{font-size:22px;margin:24px 0 10px}.body h3:first-child{margin-top:0}
+dl{margin:0}dt{font-weight:700}dd{margin:0 0 12px;max-width:66ch}
+pre{overflow-x:auto;background:#241218;color:#ffe9cf;padding:16px;border-radius:6px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:0 0 14px}
+ol.st{padding:0;margin:0 0 14px;list-style:none}ol.st li{display:grid;grid-template-columns:minmax(76px,24%) minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid var(--line)}ol.st b{overflow-wrap:break-word}
+.tk{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}.tk input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--soc)}.tk input:checked+span{color:var(--soft)}
+textarea{width:100%;min-height:130px;border:2px solid var(--line);border-radius:8px;background:transparent;padding:12px;font-size:16px;resize:vertical}
+details{border-top:1px solid var(--line);padding:14px 0}summary{font-weight:700;cursor:pointer;min-height:30px}details p{margin:10px 0 0}
+.body ul{padding-left:20px;margin:0}.body li{margin-bottom:6px}
+.nav{display:flex;justify-content:space-between;gap:8px;padding:10px 16px;border-top:1px solid var(--line)}
+</style>
+<dialog id="dlg" aria-labelledby="bt"><div class="top" id="top"><div class="r"><h2 id="bt"></h2><button class="btn" id="keep" aria-pressed="false">Save</button><button class="btn" id="x" aria-label="Close book">Close</button></div><div class="tabs" id="tabs" role="tablist"></div></div><div class="body" id="body" tabindex="-1"></div><div class="nav"><button class="btn alt" id="pv">Previous book</button><button class="btn" id="nx"></button></div></dialog>
+
+<script>
+{
+const B=[
+{id:'soc-role',s:'SOC',n:'The SOC job',
+l:[`A SOC (security operations centre) is the team that watches an organisation's computers for signs of attack. Think of a hospital emergency desk. Alerts arrive all day, and someone has to decide quickly which are serious and which can wait.`,
+`Most people start at Level 1. You pick up alerts, collect the facts, and then close or escalate them. Level 2 digs deeper and contains real attacks. Level 3 hunts for attackers nobody has noticed and builds better detections.`,
+`In Australia you will find SOC jobs in three main places: managed security providers (MSSPs) that watch many customers, in-house teams at banks, telcos, universities and retailers, and government. MSSPs are often the easier way in because they hire juniors for shift rosters. Many government jobs need a security clearance, and an AGSVA clearance normally requires Australian citizenship, so read that line in the ad first.`],
+k:[['Junior pay',`Hudson's Australian guide lists Level 1 at $75,000 to $95,000 base. SalaryExpert puts entry level in Sydney lower, near $68,000 (October 2026). Expect the lower half with no experience.`],['Job titles to search',`SOC Analyst, Cyber Security Analyst, Security Operations Analyst, MDR Analyst, Cyber Defence Analyst.`],['Shift work',`Many SOCs run all day and night. Ask about the roster and the penalty rates or allowance.`]],
+e:{t:'One shift, start to finish',st:[['7:00 am','Read the handover. Night shift left two open cases and a note that a firewall is noisy after an update.'],['8:15 am','An alert says a Parramatta staff member logged in from Romania. The staff calendar shows leave in Bali. The two do not match, so you keep digging.'],['8:40 am','You find a new inbox rule that hides emails containing the word "invoice". That is a classic sign of a stolen mailbox. You escalate with a timeline.'],['1:00 pm','You close 14 false alarms, writing one clear line of reasoning for each.'],['3:00 pm','You hand over. A good handover says what is open, what you tried, and what to do next.']]},
+d:['Save three junior SOC ads from SEEK and highlight every skill that appears in all three.','Write a 60 second answer to "Why SOC?" and say it out loud twice.','List five Sydney MSSPs and note which SIEM tool each one mentions.','Check each ad for shift, clearance and work rights requirements.'],
+q:[['What does a Level 1 SOC analyst do?','They monitor and triage alerts. For each alert they check what happened, who and what is affected, and whether it is normal. They close false alarms with a reason and escalate real threats with evidence. Then add an example from your own lab.'],['How would you handle 50 alerts at once?','Sort by impact and severity, not by arrival. An admin account or a server with customer data comes before a single blocked scan. Group alerts that share the same user, device or IP address, because 20 of them may be one event. Tell the shift lead early if the queue is beyond you.']],
+r:[['Hudson cyber salary guide','https://au.hudson.com/salary-guide-cyber-security/'],['SalaryExpert, Sydney SOC','https://www.salaryexpert.com/salary/job/soc-analyst/australia/sydney'],['SEEK','https://au.seek.com']]},
+
+{id:'soc-logs',s:'SOC',n:'Windows logs',
+l:[`A log is a diary that a computer keeps. Every login, new program and new account can leave a line. When something goes wrong, the diary is how you find out what really happened.`,
+`Windows gives each kind of event a number called an Event ID. You do not need hundreds. About ten cover most beginner investigations.`,
+`Windows logs miss a lot by default. Sysmon is a free Microsoft tool that adds richer entries, such as which program started another program and which website address it contacted. Installing it in a lab VM is one of the best first projects you can do.`],
+k:[['4624 and 4625','Login worked, and login failed. Many 4625 followed by one 4624 can mean a guessed password.'],['Logon type 3 and 10','Type 3 is over the network, such as a shared folder. Type 10 is Remote Desktop.'],['4688','A program started. Look at the parent program too. Word starting PowerShell is suspicious.'],['4720 and 4732','A user account was created, and a user was added to a local group such as Administrators.'],['7045','A new service was installed. Attackers use this to survive a restart.'],['1102','The security log was cleared. Normal staff almost never do this.']],
+e:{t:'Reading five lines like a story',p:`These lines are made up, but the pattern is real. Read them top to bottom and ask what the person was trying to do.`,c:`09:14:02  4625  user=admin  type=10  from=10.0.0.55
+09:14:03  4625  user=admin  type=10  from=10.0.0.55
+   ... 38 more failures in 60 seconds ...
+09:15:07  4624  user=admin  type=10  from=10.0.0.55
+09:16:40  4720  new account=helpdesk2
+09:16:52  4732  helpdesk2 added to Administrators
+09:18:11  1102  security log cleared`,a:`In plain words: someone guessed the admin password over Remote Desktop, got in, made a hidden spare key for themselves (helpdesk2), and tried to wipe the diary. You would escalate this straight away and ask for 10.0.0.55 and the target machine to be isolated.`},
+d:['Open Event Viewer on a Windows VM and find one 4624 and one 4625.','Install Sysmon on the VM and find an Event ID 1 (program started).','Type a wrong password 10 times, then log in, and screenshot the pattern.','Create a test user, add it to Administrators, and find both events.'],
+q:[['Which Event IDs would you check for a brute force attack?','4625 for the failures and 4624 for a success afterwards. I would look at the account, source address, logon type and timing. Then I would check what the account did next, such as 4720 for new accounts.'],['Why use Sysmon if Windows already has logs?','Default Windows logging is thin. Sysmon records full command lines, parent programs, file hashes and network connections, which let you connect the steps of an attack.']],
+r:[['Sysmon download','https://learn.microsoft.com/sysinternals/downloads/sysmon'],['TryHackMe','https://tryhackme.com']]},
+
+{id:'soc-triage',s:'SOC',n:'Alert triage',
+l:[`Triage means sorting by urgency. An alert is only a smoke alarm. It tells you something might be burning. Your job is to check whether it is a fire or somebody's toast.`,
+`Use the same five questions every time: Who is affected? What happened? When did it start? Where did it come from? Is it normal for this person or machine? The last question solves most cases.`,
+`Every alert ends in one of a few ways. A true positive is a real threat. A false positive is a mistake by the rule. A benign true positive really happened but was allowed, such as an approved security test.`],
+k:[['Severity','How bad it could be.'],['Priority','How soon to act. A medium alert on the payroll server can beat a high alert on a test laptop.'],['Enrichment','Adding facts to an alert, such as who owns the IP address or whether a file is known to be bad.'],['Escalation','Passing a case up with evidence, so the next person does not start again.']],
+e:{t:'A triage note you could copy',p:`Alert: "Impossible travel" for a finance officer at an invented Sydney company.`,st:[['What','Login from Sydney at 9:02 am and from Lagos at 9:40 am, same account.'],['Checked','Lagos address is not the company VPN. Device has never been seen. MFA was approved at 9:40 am.'],['Asked','Called the user on a known number. She approved a prompt she did not start.'],['Decision','True positive. Account taken over through MFA fatigue.'],['Actions','Sessions revoked, password reset, MFA re-registered. Escalated to Level 2 at 9:58 am.'],['Still open','Check inbox rules, sent mail and file downloads since 9:40 am.']]},
+d:['Write triage notes for three TryHackMe or LetsDefend alerts using the six headings above.','Write one note that closes an alert as a false positive and defend the choice.','Look up a suspicious IP address on AbuseIPDB and record what you learned.','Time yourself: aim for a clear note in under 10 minutes.'],
+q:[['Walk me through triaging an alert.','I read the rule to learn what it looks for. Then I check who, what, when and where, and compare it with normal behaviour. I enrich any addresses or file hashes, decide true or false positive, write down why, and escalate with a timeline if it is real.'],['What if you are not sure?','I escalate with what I know and what I do not know. A careful question costs minutes. A missed attack can cost months. I still show the checks I did, so I am not just passing the problem on.']],
+r:[['LetsDefend','https://letsdefend.io'],['AbuseIPDB','https://www.abuseipdb.com'],['VirusTotal','https://www.virustotal.com']]},
+
+{id:'soc-phishing',s:'SOC',n:'Phishing',
+l:[`Phishing is a fake message that tricks someone into clicking, paying or giving away a password. It is probably the case you will handle most often as a junior.`,
+`Look at four things: who sent it, where the links really go, what the attachment does, and what the message wants you to feel. Hurry and fear are the usual tools.`,
+`Australian lures often copy myGov, the ATO, Australia Post, Linkt tolls and the big banks. The costly business version is business email compromise. A criminal poses as a supplier and says "our bank details have changed".`],
+k:[['SPF','A public list of servers allowed to send mail for a domain.'],['DKIM','A digital signature showing the mail was not changed on the way.'],['DMARC','Tells receivers what to do when SPF and DKIM do not line up with the visible sender.'],['Defang','Writing a link so nobody can click it by accident, such as hxxps://bad[.]example']],
+e:{t:'Pulling a fake email apart',p:`Invented example. The email claims to be from a toll company.`,c:`From:     Linkt Support <billing@tolls-au.example>
+Reply-To: accounts@mailbox.example
+SPF:      fail     DKIM: none     DMARC: fail
+Subject:  FINAL NOTICE: $6.40 unpaid toll
+Link:     hxxps://linkt-pay[.]example/login`,a:`The display name says Linkt, but the address does not belong to them. The reply address is different again. All three checks fail. The amount is tiny so people pay without thinking, but the page is after their card number. Next steps: find everyone who received it, delete it from their mailboxes, block the domain, and reset anyone who typed in details.`},
+d:['View the full headers of a real email in your inbox and find SPF, DKIM and DMARC.','Write a one page phishing playbook: check, contain, clean up, tell people.','Defang three links correctly.','Draft a friendly four sentence warning to staff about a toll scam.'],
+q:[['A user says they clicked a phishing link. What do you do?','I thank them for reporting it, then ask what they entered and when. If a password was typed, I reset it and revoke sessions. I check sign-ins, inbox rules and the device, then search for other people who got the same email and block the link.'],['An email passes SPF, DKIM and DMARC. Is it safe?','No. Those checks only show it came from the domain it claims. Criminals can register their own domain and pass, or send from a real mailbox they have stolen. I still check the content, the link and the context.']],
+r:[['ASD guidance and ReportCyber','https://www.cyber.gov.au'],['Scamwatch','https://www.scamwatch.gov.au']]},
+
+{id:'soc-siem',s:'SOC',n:'SIEM searches',
+l:[`A SIEM collects logs from everywhere into one place, so you can search them all at once. Without it, you would open hundreds of diaries one by one.`,
+`The two names to know for Australian ads are Splunk and Microsoft Sentinel. Splunk uses a language called SPL and Sentinel uses KQL. They look different but think the same way: pick the data, filter it, count it, then show what is unusual.`,
+`Learn one well first. The second is much quicker after that, because the thinking carries over.`],
+k:[['Index or table','The drawer that holds one type of log.'],['Filter','Keep only the lines you care about.'],['Aggregate','Count or group lines to reveal a pattern.'],['Threshold','The number where normal becomes suspicious. Too low creates noise, too high misses attacks.']],
+e:{t:'The same question in both languages',p:`Question: which accounts had more than 10 failed logins?`,c:`Splunk (SPL)
+index=main EventCode=4625
+| stats count by Account_Name, Source_Network_Address
+| where count > 10
+| sort - count
+
+Sentinel (KQL)
+SecurityEvent
+| where EventID == 4625
+| summarize Fails = count() by Account, IpAddress
+| where Fails > 10
+| order by Fails desc`,a:`Read it as a sentence: "From the Windows logs, keep the failed logins, count them for each account and address, show only counts above 10, biggest first." Field names can differ depending on how the logs were collected, so always look at one raw event first.`},
+d:['Run a failed login search in Splunk on your own lab logs.','Rewrite the same search in the other language.','Change the threshold to 3, 10 and 50, and write what each one catches or misses.','Build a small dashboard with three panels and screenshot it for GitHub.'],
+q:[['What is a SIEM?','It collects logs from many systems, puts them in a searchable form, and raises alerts when rules match. For example, it can link a failed login on a firewall with a success on a server, which neither system would notice alone.'],['A rule fires 200 times a day and is always false. What do you do?','I find what the false alarms share, such as one backup account. Then I suggest a narrow exclusion, test it against past logs to be sure real attacks still show, and document it. I would not just switch the rule off.']],
+r:[['SC-200 study guide','https://learn.microsoft.com/credentials/certifications/resources/study-guides/sc-200'],['Splunk training','https://www.splunk.com/en_us/training.html']]},
+
+{id:'soc-attack',s:'SOC',n:'MITRE ATT&CK',
+l:[`ATT&CK is a free public list of the things real attackers do. Think of it as a field guide to birds, but for burglars. It gives everyone the same names for the same tricks.`,
+`Tactics are the goals, such as "get in" or "steal passwords". Techniques are how they reach that goal, each with a number. For example, T1110 is Brute Force and T1566 is Phishing.`,
+`Version 19 (April 2026) removed the Defense Evasion tactic. It is now two: Stealth, which means hiding, and Defense Impairment, which means breaking your security tools. Knowing this shows an interviewer that you are up to date.`],
+k:[['Tactic','Why. The goal of the step.'],['Technique','How. The method used.'],['Procedure','The exact way one attacker did it.'],['Coverage','Which techniques your alerts can see, and which are blind spots.']],
+e:{t:'Mapping one attack',p:`A fake invoice email leads to stolen files. Here is each step with its ATT&CK name.`,st:[['Initial Access','Email with a bad attachment. Phishing, T1566.'],['Execution','The attachment runs PowerShell. Command and Scripting Interpreter, T1059.'],['Persistence','A scheduled task starts it every morning. Scheduled Task/Job, T1053.'],['Credential Access','Passwords are copied from memory. OS Credential Dumping, T1003.'],['Exfiltration','Files leave over the same hidden channel. Exfiltration Over C2 Channel, T1041.']]},
+d:['Map one attack from your home lab to at least four techniques.','Use ATT&CK Navigator to colour the techniques your lab can detect.','Read about one group known to target Australia, such as APT40, and list three techniques.','Update any old notes that still say Defense Evasion.'],
+q:[['How have you used MITRE ATT&CK?','Use your lab: "I exploited a test server, mapped each step to a technique, then checked which steps my logs could see. I found I had no visibility of one step, so I added Sysmon." That shows purpose, not memorising.'],['What is the difference between a tactic and a technique?','A tactic is the goal and a technique is the method. Credential Access is the goal. Brute Force is one method for reaching it.']],
+r:[['MITRE ATT&CK','https://attack.mitre.org'],['Version 19 notes','https://attack.mitre.org/resources/updates/updates-april-2026/']]},
+
+{id:'soc-detect',s:'SOC',n:'Detection rules',
+l:[`A detection rule is a sentence the computer checks all day: "Tell me if this happens." Writing good ones is how a junior becomes a Level 2.`,
+`Start with behaviour, not with one bad address. Attackers change addresses in seconds. They find it much harder to change the way they work.`,
+`Sigma is a common format for rules. You write once, then convert it for Splunk, Sentinel or other tools. That makes Sigma rules a tidy thing to show on GitHub.`],
+k:[['Precision','Of the alerts that fired, how many were real?'],['Recall','Of the real attacks, how many did you catch?'],['Tuning','Cutting noise without going blind.'],['Baseline','What normal looks like here.']],
+e:{t:'A small Sigma rule',p:`This looks for Microsoft Word starting PowerShell, which almost never happens in honest work.`,c:`title: Word Starting PowerShell
+status: experimental
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    ParentImage|endswith: '\\WINWORD.EXE'
+    Image|endswith: '\\powershell.exe'
+  condition: selection
+level: high
+tags:
+  - attack.execution
+  - attack.t1059.001`,a:`Now score it. Say you test 6 real attacks and the rule fires 5 times. Four of those are real and one is an office macro. Precision is 4 out of 5, or 80%. Recall is 4 out of 6, or about 67%. Those two numbers tell a hiring manager more than "I made a detection rule".`},
+d:['Write one Sigma rule for something you did in your lab.','Trigger it on purpose and save the evidence.','Run normal activity for a day and count false alarms.','Publish the rule with its precision, recall and one known weakness.'],
+q:[['How do you test a detection?','I run the attack safely in a lab and check that it fires. Then I run it over normal data to count false alarms. I write down precision, recall, and how an attacker could get around it.'],['Which matters more, precision or recall?','It depends on the harm. For ransomware on a server I accept more false alarms so I miss less. For a low risk event I want precision, because tired analysts start ignoring noise.']],
+r:[['Sigma','https://sigmahq.io'],['Atomic Red Team, safe attack tests','https://github.com/redcanaryco/atomic-red-team']]},
+
+{id:'soc-ir',s:'SOC',n:'Incidents',
+l:[`Incident response is what happens after you confirm a real attack. The aim is to stop the harm, remove the attacker, get back to work and learn from it.`,
+`People often teach six steps: prepare, identify, contain, eradicate, recover, and lessons learned. Do not rush to wipe the machine. You may destroy the only evidence of how they got in.`,
+`This is where SOC and GRC meet. While you contain the attack, someone else is watching legal deadlines. In Australia some start within hours, so your timeline of when things were discovered really matters. The Law book on the GRC shelf lists them.`],
+k:[['Contain','Stop it spreading, for example by isolating a laptop from the network.'],['Eradicate','Remove the attacker and the hole they used.'],['Evidence','Record who collected what, when and how, so it can be trusted later.'],['Tabletop','A practice run where a team talks through a pretend attack.']],
+e:{t:'Ransomware at a small clinic',p:`An invented clinic in Western Sydney finds locked files on a Monday.`,st:[['Identify','7:50 am. Reception cannot open bookings. Ransom note found. Write down this time.'],['Contain','Isolate affected machines but leave them powered on, to keep evidence in memory. Disable the account used.'],['Protect','Check backups are offline and clean before touching them.'],['Tell','Call the incident lead, the insurer and a lawyer. Patient data means the privacy rules may apply.'],['Recover','Rebuild from clean images, restore the booking system first, and watch closely for the attacker coming back.'],['Learn','Remote access had no MFA. Fix that before anything fancy.']]},
+d:['Write a one page ransomware playbook for a 20 person business.','Run a 20 minute tabletop with a friend, where one plays the attacker.','Build a timeline of a lab attack using only logs.','Write a five sentence update for a manager with no technical words.'],
+q:[['A laptop has ransomware. What are your first three moves?','Isolate it from the network without turning it off, find out whether it has spread to other machines or shared drives, and escalate with the time I discovered it. Then I preserve evidence and look for the way in.'],['What makes a good incident report?','A clear timeline, what was affected, what we know and do not know, what we did, and what must change. It opens with a short summary a busy manager can understand.']],
+r:[['NIST SP 800-61 Rev. 3','https://csrc.nist.gov/pubs/sp/800/61/r3/final'],['Report an incident','https://www.cyber.gov.au/report-and-recover/report'],['CyberDefenders labs','https://cyberdefenders.org']]},
+
+{id:'grc-role',s:'GRC',n:'The GRC job',
+l:[`GRC stands for governance, risk and compliance. Governance is who decides and what the rules are. Risk is what could go wrong and how much it matters. Compliance is proving that you follow the rules.`,
+`Think of a building. The SOC is the guard watching cameras. GRC makes sure there are fire exits, checks that they open, keeps the records, and tells the owner which repair to pay for first.`,
+`You need clear writing and calm questions more than coding. You will read documents, interview people, check evidence and write findings. Banks, insurers, super funds, health, government suppliers and consultancies all hire for this in Australia.`],
+k:[['Junior pay',`Prosple lists entry level GRC analysts at $65,000 to $80,000. SEEK ads for people with some experience were showing about $100,000 to $120,000 plus super in Sydney (November 2026).`],['Job titles to search','GRC Analyst, Cyber Risk Analyst, Information Security Analyst, IT Compliance Analyst, Third Party Risk Analyst, IT Audit Graduate.'],['The honest catch','Many GRC ads ask for around three years. Audit, IT support, vendor risk and SOC roles are common side doors.']],
+e:{t:'One day, start to finish',st:[['9:00 am','Check the finding tracker. Two fixes are overdue, so you message the owners politely.'],['10:30 am','Interview the IT manager about how staff leave the company. She says accounts are closed the same day.'],['11:30 am','Ask for evidence: 10 recent leavers and the time each account was disabled. Two took nine days.'],['2:00 pm','Write a finding: what you saw, why it matters, and what to do.'],['4:00 pm','Answer a customer security questionnaire using approved wording.']]},
+d:['Save three junior GRC or risk ads and list the frameworks they name.','Write a 60 second answer to "Why GRC?" using a real example.','Explain governance, risk and compliance to a friend with no tech words.','List three side door roles you would accept and why.'],
+q:[['What is GRC in your own words?','Governance sets direction and responsibility. Risk works out what could go wrong and what to do first. Compliance checks and proves we meet our obligations. Together they help leaders spend money where it reduces the most harm.'],['Someone refuses to fix a finding. What do you do?','I ask why, because there may be a real constraint. I explain the risk in business terms and offer options, such as a temporary control. If they still say no, the risk owner has to accept it formally, in writing, with a review date. It is not my risk to accept.']],
+r:[['SEEK GRC jobs in Sydney','https://au.seek.com/grc-jobs/in-All-Sydney-NSW'],['Prosple graduate pay','https://au.prosple.com/entry-level-cyber-security-jobs-programs-in-australia']]},
+
+{id:'grc-risk',s:'GRC',n:'Risk register',
+l:[`A risk is something that might happen and would hurt if it did. A risk register is the list of those things, with who owns each one and what is being done.`,
+`Write each risk as a full sentence: cause, event, impact. "Hackers" is not a risk. "Because remote access has no MFA, a criminal could use a stolen password to reach patient records, leading to harm to patients and a privacy investigation" is a risk.`,
+`Then score it. A simple way is likelihood from 1 to 5 multiplied by impact from 1 to 5. The number is only a guide to help people compare. The conversation matters more.`],
+k:[['Inherent risk','The risk before any controls.'],['Residual risk','What is left after controls.'],['Treatment','Reduce it, avoid it, share it (such as insurance), or accept it.'],['Risk owner','The person with the authority and budget to act. Usually not the security team.'],['Appetite','How much risk leaders are willing to live with.']],
+e:{t:'One finished row',p:`An invented allied health business with 40 staff.`,st:[['Risk','No MFA on remote access means a stolen password could expose patient records.'],['Inherent','Likelihood 4 x impact 5 = 20, extreme.'],['Controls now','Password policy, antivirus.'],['Treatment','Turn on phishing-resistant MFA for all remote access.'],['Owner','Operations Manager. Due 28 February.'],['Residual','Likelihood 2 x impact 5 = 10, medium. Impact stays at 5 because the records are just as sensitive.']]},
+d:['Write five risks in cause, event, impact form for a small business you know.','Score them and explain each score in one sentence.','Choose a treatment, owner and due date for each.','Put it in a spreadsheet and add it to GitHub as a portfolio piece.'],
+q:[['What is the difference between inherent and residual risk?','Inherent is before controls and residual is after. If remote access has no MFA, the inherent risk of a stolen password is high. Turning on MFA cuts the likelihood, and what remains is the residual risk.'],['What is the difference between a threat, a vulnerability and a risk?','A threat is who or what could cause harm, like a criminal group. A vulnerability is a weakness, like an unpatched server. Risk is the chance that the threat uses the weakness, and how much it would hurt.']],
+r:[['NIST risk assessment guide','https://csrc.nist.gov/pubs/sp/800/30/r1/final'],['ISO 31000 overview','https://www.iso.org/iso-31000-risk-management.html']]},
+
+{id:'grc-essentials',s:'GRC',n:'ASD Essentials',
+l:[`For years, the Essential Eight was the first thing any Australian GRC person learned. It lists eight protections and measures them from Maturity Level Zero to Three.`,
+`On 15 October 2026 ASD published its successor, the ASD Essentials. It has separate chapters for enterprise IT, cloud, and operational technology (the systems that run factories, water and power).`,
+`The big change is how you measure. Instead of one maturity number, you ask whether each action really works, and rate it not assessed, not effective, partially effective or fully effective. An old maturity level does not convert automatically. Good current evidence can be reused, though, so Essential Eight practice is not wasted.`],
+k:[['The Essential Eight','Patch applications, patch operating systems, MFA, restrict admin privileges, application control, restrict Office macros, user application hardening, regular backups.'],['Principles','The Essentials group actions under ideas such as "Least privilege access" and "Regular and proven backups".'],['Priority phases','They tell you the order to work in. They are not a score.'],['Until told otherwise','A contract or regulator that names the Essential Eight still means the Essential Eight.']],
+e:{t:'Moving four controls across',p:`This follows ASD's own mapping. It is the kind of table you could add to an Essential Eight project to bring it up to date.`,st:[['MFA','Identity, credential and access management.'],['Patching','Vulnerability management, asset identification, legacy system management.'],['Backups','Regular and proven backups, least privilege access. Show a restore test, not just a backup log.'],['Admin rights','Least privilege access, secure administration, identity management, network segmentation.']]},
+d:['Say all eight strategies from memory with one example each.','Read the ASD transition guide and write a half page summary.','Add an ASD Essentials mapping column to an Essential Eight assessment.','For one control, list evidence that it exists and evidence that it works.'],
+q:[['What do you know about the Essential Eight?','Name the eight, explain the maturity levels, then add: "ASD released the ASD Essentials in October 2026 as the evolution. It rates whether each action is effective rather than giving one maturity level. I would check which one the contract or regulator asks for."'],['We are at Maturity Level Two. What does that make us under the Essentials?','There is no automatic conversion because they measure different things. I would record the current baseline, map our controls to the new principles, reuse evidence that is still current, and find the gaps.']],
+r:[['Transition guide','https://www.cyber.gov.au/publication/transitioning-from-the-essential-eight'],['ASD launch news','https://www.cyber.gov.au/news/asd-essentials-evolving-our-approach-to-cyber-security-resilience'],['For senior executives','https://www.cyber.gov.au/publication/the-essentials-for-senior-executives']]},
+
+{id:'grc-iso',s:'GRC',n:'ISO 27001',
+l:[`ISO 27001 is an international standard for running security in an organised way. It does not tell you which firewall to buy. It asks you to know your risks, choose sensible controls, check they work and keep improving.`,
+`That whole system is called an ISMS, or information security management system. An outside auditor can certify it. Australian companies often chase it because big customers ask for it before signing.`,
+`The 2022 version has 93 reference controls in Annex A: 37 organisational, 8 people, 14 physical and 34 technological. You do not have to use all 93, but you must explain what you left out.`],
+k:[['Scope','Which parts of the business the system covers.'],['Statement of Applicability','The list of controls saying which apply, why, and whether they are in place.'],['Internal audit','Checking yourselves before the certifier does.'],['Stage 1 and Stage 2','First the auditor reviews your documents and readiness. Then they test whether you really do it.'],['NIST CSF 2.0','A free framework often used beside ISO. Its six functions are Govern, Identify, Protect, Detect, Respond and Recover.']],
+e:{t:'Three lines from a Statement of Applicability',p:`An invented charity with 60 staff and many volunteers.`,st:[['5.15 Access control','Applies. Volunteers handle donor data. Partly in place: policy approved, access review not started.'],['6.3 Awareness training','Applies. High turnover of volunteers. In place: 15 minute module at sign-up.'],['8.28 Secure coding','Does not apply. The charity writes no software. Review if that changes.']]},
+d:['Write a one paragraph ISMS scope for a small organisation.','Fill in a Statement of Applicability for ten controls.','List the evidence you would ask for on three of them.','Explain Stage 1 and Stage 2 out loud in under a minute.'],
+q:[['How would you start an ISO 27001 project?','Get leadership support and agree on the scope. Then do a gap assessment, a risk assessment and a risk treatment plan. That leads to the Statement of Applicability, putting controls in, an internal audit, a management review, and finally the certification audit.'],['Is an ISO 27001 company secure?','It shows they manage security in a structured way, within the stated scope. It does not promise they cannot be breached. I would read the scope on the certificate, because it might cover only one office or product.']],
+r:[['ISO 27001','https://www.iso.org/standard/27001'],['NIST CSF','https://www.nist.gov/cyberframework']]},
+
+{id:'grc-law',s:'GRC',n:'Australian law',
+l:[`After an attack, several different clocks can start. Each has its own regulator and its own trigger. Knowing them well is one of the quickest ways for a junior to stand out in an Australian interview.`,
+`The Privacy Act covers personal information. The Security of Critical Infrastructure Act (SOCI) covers essential services such as energy, ports and hospitals. APRA rules cover banks, insurers and super funds. The Cyber Security Act 2024 added ransom payment reporting.`,
+`One incident can start more than one clock. Your job is not to give legal advice. It is to spot that a clock may have started and bring in the right person quickly.`],
+k:[['OAIC','The privacy regulator.'],['ASD','The national cyber agency. It receives many incident reports through cyber.gov.au.'],['CPS 234','APRA standard for information security.'],['CPS 230','APRA standard for operational risk and service providers, in force since 1 July 2025.'],['State rules','NSW public agencies have their own data breach scheme under NSW privacy law.']],
+e:{t:'The clocks, shortest first',st:[['12 hours','SOCI: a critical incident with a significant impact on the asset. Report to ASD after becoming aware.'],['72 hours','SOCI: other incidents with a relevant impact.'],['72 hours','APRA CPS 234: a material information security incident at a regulated entity.'],['72 hours','Cyber Security Act: after a ransom or extortion payment. Covers businesses with turnover above $3 million and responsible entities for critical infrastructure.'],['30 days','Privacy Act: take reasonable steps to finish assessing a suspected eligible data breach. Once confirmed, notify the OAIC and affected people as soon as practicable.']]},
+d:['Draw the five clocks from memory on one page.','Pick a real Australian breach, such as Medibank or Optus, and list which regulators got involved.','Write a decision tree: what data, what sector, was a ransom paid?','Read the OAIC page on eligible data breaches and define "serious harm" in your own words.'],
+q:[['A super fund loses member data. Who might need to be told?','Possibly APRA within 72 hours if it is material, and the OAIC and members if it is an eligible data breach. If a ransom was paid, there is a 72 hour report too. SOCI may also apply to some funds. I would bring in legal straight away and record when we became aware.'],['What makes a data breach "eligible"?','Personal information was accessed, disclosed or lost without authorisation, it is likely to cause serious harm to someone, and the organisation could not prevent that harm with quick action.']],
+r:[['SOCI incident guidance (March 2026)','https://www.cisc.gov.au/resources-subsite/Documents/ncsi-guidance.pdf'],['Ransom payment factsheet','https://www.homeaffairs.gov.au/cyber-security-subsite/files/factsheet-ransomware-payment-reporting.pdf'],['OAIC','https://www.oaic.gov.au'],['APRA','https://www.apra.gov.au']]},
+
+{id:'grc-audit',s:'GRC',n:'Control testing',
+l:[`A control is anything that reduces a risk, like a lock, a backup or an approval step. Control testing asks two questions. Is it designed well? Does it really happen?`,
+`People will tell you what should happen. Evidence shows what did happen. Stay friendly and curious, but always ask to see it.`,
+`When you find a gap, write it so a busy manager can act. State what should happen, what you found, why it matters, and what to do. Leave out blame.`],
+k:[['Design effectiveness','Would this control work if people followed it?'],['Operating effectiveness','Did people follow it, every time, over a period?'],['Sample','A few items picked to represent many, such as 10 of 120 leavers.'],['Evidence','Reports, screenshots with dates, tickets, settings. "Trust me" is not evidence.']],
+e:{t:'A finding, written properly',p:`Invented company. This is the shape to copy.`,st:[['Should','The access policy says accounts are disabled within one business day of a person leaving.'],['Found','2 of 10 sampled leavers kept access for nine days. One was a finance user.'],['Cause','HR emails IT by hand, and nobody covers when the HR officer is away.'],['Matters','A former employee could still open payment records.'],['Rating','High.'],['Fix','Send an automatic ticket from the HR system, and check leavers weekly. Owner: IT Manager. Due in 30 days.']]},
+d:['Write a test plan for MFA: what you will ask for, sample size, pass or fail rule.','Write two findings using the six headings above.','Build a finding tracker with owner, due date, status and evidence link.','Practise asking for evidence without sounding like you are accusing someone.'],
+q:[['How would you test that MFA is in place?','I would export the policy and the user list, and look for excluded accounts. I would sample sign-in logs to confirm MFA was really used, and check admins, service accounts and old login methods, since gaps usually hide there.'],['Design versus operating effectiveness?','Design asks if the control would work on paper. Operating asks if it really worked over time. A monthly access review can be well designed and still fail because nobody did it in June and July.']],
+r:[['NIST SP 800-53A, assessing controls','https://csrc.nist.gov/pubs/sp/800/53/a/r5/final'],['ISACA','https://www.isaca.org']]},
+
+{id:'grc-vendor',s:'GRC',n:'Vendor risk',
+l:[`Your data is only as safe as the weakest company holding it. Vendor risk, also called third party risk, means checking suppliers before and after you trust them.`,
+`It is also a good entry point. There are a lot of suppliers to assess and the process can be learned quickly, so teams often need junior help.`,
+`Australia has had painful lessons. In the 2023 Latitude Financial attack, a stolen employee login was used to take customer information held by service providers. Outsourcing the work does not outsource the responsibility.`],
+k:[['Tiering','Sorting suppliers by how much harm they could cause. Payroll is high. The plant hire company is low.'],['SOC 2 report','An auditor\'s report on a supplier\'s controls. This "SOC" is not a security operations centre.'],['Fourth party','Your supplier\'s supplier.'],['Right to audit','A contract line that lets you check.']],
+e:{t:'Reviewing a payroll app',p:`Invented supplier, 200 staff records including bank details and tax file numbers.`,st:[['Tier','High, because of the data and because staff cannot be paid without it.'],['Asked for','ISO 27001 certificate with scope, latest SOC 2 Type 2, penetration test summary, breach history.'],['Noticed','The certificate covers the Melbourne office only, but support staff in another country can see data.'],['Follow up','Who can open our records, from where, and is it logged?'],['Decision','Approve with conditions: MFA for all support staff, breach notice within 24 hours, yearly review.']]},
+d:['Write a 15 question supplier questionnaire.','Tier ten suppliers of a cafe, clinic or charity.','Read a public trust page from a software company and list three things it does not tell you.','Write a half page vendor assessment with a clear decision.'],
+q:[['A vendor has ISO 27001. Do you still need to assess them?','Yes, but the certificate saves time. I check the scope, the expiry date and whether it covers the service we use. Then I focus on what it does not answer, such as who can access our data and how fast they tell us about a breach.'],['A critical vendor fails the assessment. What next?','I explain the specific gaps and their impact. Options are to fix them before signing, add temporary controls, limit the data we share, or choose another vendor. The business owner makes the decision, and it goes in the risk register.']],
+r:[['APRA CPS 230 and 234','https://www.apra.gov.au'],['ASD supply chain advice','https://www.cyber.gov.au']]},
+
+{id:'grc-policy',s:'GRC',n:'Policy writing',
+l:[`A policy says what must happen and why. A standard gives the exact numbers. A procedure gives the steps. People mix these up, so getting it right makes you look experienced.`,
+`A policy nobody understands is only decoration. Use short sentences and "must" for rules. If you cannot check a rule, rewrite it.`,
+`AI use is a very practical policy topic now. Staff paste work into chatbots every day, and many small businesses still have no clear rule.`],
+k:[['Policy','"All remote access must use MFA."'],['Standard','"MFA must use a passkey or security key. SMS is not allowed for admins."'],['Procedure','"Step 1: open the security settings page..."'],['Exception','Approved permission to break a rule, with a reason, an owner and an end date.']],
+e:{t:'Turning a weak rule into a strong one',st:[['Weak','"Staff should be careful with AI tools."'],['Problem','Careful how? Nobody can check it.'],['Strong','"Staff must not enter customer, health or financial information into an AI tool unless it is on the approved list."'],['Check','Review the approved list each quarter and sample web logs for unapproved tools.'],['Exception','Department head and security lead approve in writing, for 90 days at most.']]},
+d:['Write a one page AI use policy for a small Australian business.','Write a matching standard and a five step procedure.','Ask a non-technical friend to read it and mark anything unclear.','Add a review date, an owner and an exception process.'],
+q:[['How do you get people to follow a policy?','Involve them while writing, keep it short, explain why, and make the safe way the easy way. Then measure it. If many people break a rule, I ask whether the rule is wrong before I blame the people.'],['Policy, standard, procedure: what is the difference?','Policy is the rule and the reason. Standard is the measurable detail. Procedure is the steps. For example: passwords must be protected, minimum 14 characters, and here is how to set one up.']],
+r:[['ASD Information Security Manual','https://www.cyber.gov.au'],['OAIC privacy guidance','https://www.oaic.gov.au']]}
+];
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const C={SOC:[['#0c5a6b','#fff'],['#f3e2c0','#17353c'],['#137a86','#fff'],['#093f4c','#fff']],GRC:[['#6b4bb0','#fff'],['#efdcf5','#3a2466'],['#4b3188','#fff'],['#8560c4','#fff']]};
+const H=[172,184,166,180,174,186,168,178];
+B.forEach((b,i)=>{b.c=C[b.s][i%4];b.h=H[(i*3+(i>7?1:0))%8]});
+let S={},dirty={},cur=null,tab=0,only=false,col=null,ready=false,busy={};
+try{const o=JSON.parse(localStorage.getItem('socgrc')||'{}');S=o.S||{};dirty=o.dirty||{}}catch(e){}
+const st=id=>{const s=S[id]||{};return{d:Array.isArray(s.d)?s.d:[],v:!!s.v,n:typeof s.n==='string'?s.n:''}};
+const cache=()=>{try{localStorage.setItem('socgrc',JSON.stringify({S,dirty}))}catch(e){}};
+const say=t=>$('sync').textContent=t;
+async function push(id){
+  if(!col||!ready||busy[id])return;busy[id]=1;
+  try{while(dirty[id]){const stamp=dirty[id];await col.doc(id).set(st(id));if(dirty[id]===stamp)delete dirty[id];cache()}say('Your progress is saved to your account.')}
+  catch(e){say('Could not save to your account. Your progress is kept on this device.')}
+  busy[id]=0}
+const timers={};
+function put(id,ch,wait){S[id]={...st(id),...ch};dirty[id]=Date.now()+Math.random();cache();clearTimeout(timers[id]);timers[id]=setTimeout(()=>push(id),wait||0);shelves()}
+function shelves(){
+  for(const s of['SOC','GRC']){const L=B.filter(b=>b.s===s);let n=0;
+    L.forEach(b=>{const x=st(b.id),e=document.querySelector(`[data-b=${b.id}]`);n+=x.d.length;
+      e.classList.toggle('done',x.d.length>=b.d.length);e.classList.toggle('sv',x.v);e.classList.toggle('dim',only&&!x.v);
+      e.lastElementChild.textContent=x.d.length+'/'+b.d.length;e.setAttribute('aria-label',`${b.n}, ${s} shelf, ${x.d.length} of ${b.d.length} tasks done`)});
+    $(s==='SOC'?'ps':'pg').textContent=`${n} of ${L.length*4} tasks done`}}
+for(const s of['SOC','GRC'])$(s.toLowerCase()).innerHTML=B.filter(b=>b.s===s).map(b=>`<button class="bk" data-b="${b.id}" style="--c:${b.c[0]};--t:${b.c[1]};--h:${b.h}px"><b>${esc(b.n)}</b><i></i></button>`).join('');
+$('bloom').innerHTML=Array.from({length:120},(_,i)=>{const L=i%2,a=(i*37%100)/100,x=L?a*390:1200-a*370,y=26+Math.sin(a*3.1)*34+(i*53%74)-20;return`<ellipse cx="${x|0}" cy="${y|0}" rx="${9+i%8}" ry="${7+i%6}" fill="${['#8d6bd1','#a98ae6','#6f4fb5','#c3abf2'][i%4]}"/>`}).join('');
+const T=['Learn','Example','Do it','Interview'];
+const steps=a=>`<ol class="st">${a.map(r=>`<li><b>${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join('')}</ol>`;
+const qa=(q,open)=>`<details${open?' open':''}><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`;
+function page(){
+  const b=cur,x=st(b.id),e=b.e;
+  $('bt').textContent=b.n;$('top').style.cssText=`--c:${b.c[0]};--t:${b.c[1]}`;$('keep').setAttribute('aria-pressed',x.v);$('keep').textContent=x.v?'Saved':'Save';
+  $('tabs').innerHTML=T.map((t,i)=>`<button role="tab" data-t="${i}" aria-selected="${i===tab}">${t}</button>`).join('');
+  $('body').innerHTML=[
+    ()=>b.l.map(p=>`<p>${esc(p)}</p>`).join('')+`<h3>Words to know</h3><dl>${b.k.map(k=>`<dt>${esc(k[0])}</dt><dd>${esc(k[1])}</dd>`).join('')}</dl><h3>Read more</h3><ul>${b.r.map(r=>`<li><a href="${esc(r[1])}">${esc(r[0])}</a></li>`).join('')}</ul>`,
+    ()=>`<h3>${esc(e.t)}</h3>${e.p?`<p>${esc(e.p)}</p>`:''}${e.st?steps(e.st):''}${e.c?`<pre>${esc(e.c)}</pre>`:''}${e.a?`<p>${esc(e.a)}</p>`:''}`,
+    ()=>`<h3>Tick these off</h3>${b.d.map((d,i)=>`<label class="tk"><input type="checkbox" id="t${i}" data-i="${i}"${x.d.includes(i)?' checked':''}><span>${esc(d)}</span></label>`).join('')}<h3><label for="note">My notes</label></h3><textarea id="note" placeholder="What I learned, links to my work, questions to ask"></textarea>`,
+    ()=>`<h3>Answer out loud, then tap to check</h3>${b.q.map(q=>qa(q)).join('')}<p style="margin-top:16px;color:var(--soft)">Swap in your own project wherever the answer gives an example. Interviewers remember stories.</p>`][tab]();
+  if(tab===2)$('note').value=x.n;
+  $('body').scrollTop=0;$('pv').disabled=false;$('pv').style.visibility='visible';$('pv').textContent='Previous book';
+  $('nx').textContent=tab<3?'Next: '+T[tab+1]:'Next book'}
+const show=()=>{if(!$('dlg').open)$('dlg').showModal()};
+function open(b,t){cur=b;tab=t||0;page();show();if(location.hash!=='#'+b.id)history.replaceState(null,'','#'+b.id)}
+function quiz(){cur=null;const b=B[Math.random()*B.length|0],q=b.q[Math.random()*b.q.length|0];
+  $('top').style.cssText='--c:#ffd23d;--t:#2b1711';$('bt').textContent='The cockatoo asks';$('keep').textContent='Read book';$('keep').setAttribute('aria-pressed','false');$('keep').dataset.b=b.id;$('tabs').innerHTML='';
+  $('body').innerHTML=`<p style="color:var(--soft)">${b.s}: ${esc(b.n)}</p>${qa(q)}<p style="margin-top:12px">Say your answer out loud first. Then tap the question to compare.</p>`;
+  $('pv').style.visibility='hidden';$('nx').textContent='Another question';show()}
+document.addEventListener('click',e=>{const k=e.target.closest('[data-b]');if(k&&k.id!=='keep')open(B.find(b=>b.id===k.dataset.b));const t=e.target.closest('[data-t]');if(t){tab=+t.dataset.t;page()}});
+$('body').addEventListener('change',e=>{if(e.target.dataset.i&&cur){const i=+e.target.dataset.i,d=st(cur.id).d.filter(n=>n!==i);if(e.target.checked)d.push(i);put(cur.id,{d})}});
+$('body').addEventListener('input',e=>{if(e.target.id==='note'&&cur)put(cur.id,{n:e.target.value},900)});
+$('keep').onclick=()=>{if(!cur)return open(B.find(b=>b.id===$('keep').dataset.b));const v=!st(cur.id).v;put(cur.id,{v});$('keep').setAttribute('aria-pressed',v);$('keep').textContent=v?'Saved':'Save'};
+$('x').onclick=()=>$('dlg').close();
+$('dlg').addEventListener('close',()=>{cur=null;history.replaceState(null,'',location.pathname+location.search)});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+const step=n=>open(B[(B.indexOf(cur)+n+B.length)%B.length]);
+$('nx').onclick=()=>{if(!cur)return quiz();if(tab<3){tab++;page()}else step(1)};
+$('pv').onclick=()=>step(-1);
+$('bird').onclick=quiz;$('any').onclick=()=>open(B[Math.random()*B.length|0]);
+$('next').onclick=()=>{const L=[];for(let i=0;i<8;i++)L.push(B[i],B[i+8]);const b=L.find(b=>st(b.id).d.length<b.d.length);b?open(b,2):$('msg').textContent='Every task is done. Try the cockatoo.'};
+$('saved').onclick=()=>{only=!only;$('saved').setAttribute('aria-pressed',only);$('msg').textContent=only&&!B.some(b=>st(b.id).v)?'No saved books yet. Open one and tap Save.':'';shelves()};
+$('q').oninput=()=>{const w=$('q').value.trim().toLowerCase();if(w.length<2){$('hits').innerHTML='';$('msg').textContent='';return}
+  const R=B.map(b=>({b,t:[b.n,...b.l,...b.k.map(k=>k.join(': ')),b.e.t,b.e.p||'',b.e.a||'',b.e.c||'',...(b.e.st||[]).map(r=>r.join(': ')),...b.d,...b.q.flat(),...b.r.map(r=>r[0]),st(b.id).n].find(t=>t.toLowerCase().includes(w))})).filter(r=>r.t);
+  $('msg').textContent=R.length?`${R.length} ${R.length===1?'book mentions':'books mention'} "${w}"`:`Nothing on "${w}" yet`;
+  $('hits').innerHTML=R.map(r=>{const p=Math.max(0,r.t.toLowerCase().indexOf(w)-40);return`<li><button data-b="${r.b.id}"><b>${esc(r.b.n)} (${r.b.s})</b><span>${p?'...':''}${esc(r.t.slice(p,p+110))}${r.t.length>p+110?'...':''}</span></button></li>`}).join('')};
+const route=()=>{const b=B.find(b=>'#'+b.id===location.hash);if(b)open(b)};
+addEventListener('hashchange',route);shelves();route();
+(async()=>{try{
+  const db=await window.claude?.use?.('db'),u=await window.claude?.use?.('user'),id=u&&await u.id();
+  if(!db||!id){say('Your progress is kept on this device.');return}
+  col=db.collection('data/users/'+id);
+  col.onSnapshot(s=>{s.docs.forEach(d=>{if(!dirty[d.id]&&B.some(b=>b.id===d.id))S[d.id]={...d.data()}});cache();shelves();
+    if(cur&&tab===2&&!dirty[cur.id]){const x=st(cur.id);document.querySelectorAll('[data-i]').forEach(c=>c.checked=x.d.includes(+c.dataset.i));const n=$('note');if(n&&n!==document.activeElement)n.value=x.n}
+    if(!s.metadata?.fromCache){ready=true;Object.keys(dirty).forEach(push);say('Your progress is saved to your account.')}},()=>say('Your progress is kept on this device.'))
+}catch(e){say('Your progress is kept on this device.')}})();
+}
+</script></body></html>
